@@ -1,0 +1,24 @@
+#!/bin/zsh
+# Sequential Tether calls (parallel ones 502). Retries 3x.
+cd /Volumes/Asta/AI-Projects/tether
+OUT=/private/tmp/claude-501/s/011421246772/scratchpad/wed
+STYLE="Refined Indian miniature painting in a soft Pichwai and palace-mural style: muted palette of dusty terracotta, blush rose, maroon, antique gold, sage green and cream, delicate fine linework, gentle shading, warm light, painted paper texture. Full scene edge to edge, no border, no frame. No text, no letters, no signature, no watermark."
+CUT="Style: detailed painted watercolour and gouache illustration in a refined Rajasthani miniature look, crisp edges, rich but muted colours of maroon, sindoor red, antique gold, blush rose and cream. A single isolated illustration on a perfectly flat solid pure green (#00FF00) background, no shadow and no wash on the background, nothing else. No text, no letters, no watermark, no signature. Whole subject fully in frame with margin."
+gen() { # name prompt
+  [[ -s $OUT/$1.png ]] && return
+  for i in 1 2 3; do
+    .venv/bin/python scripts/generate_image.py -b gpt "$2" $OUT/$1.png && return
+    sleep 5
+  done
+  echo "FAILED $1"
+}
+gen hero-wide "Wide landscape format, 3:2 horizontal. An Indian royal wedding at dusk in a Rajasthani palace courtyard: in the lower half, centred, a bride in a red and gold lehenga with a sheer odhni and a groom in an ivory sherwani with a saffron safa turban and a pearl sehra sit side by side under a marigold-draped mandap with four carved posts, a small sacred fire in a brass vessel before them, brass kalash pots with mango leaves, rose petals on the floor, palace arches with glowing diyas behind. The UPPER 40% of the image is calm and mostly empty: a soft blush and gold evening sky above a scalloped arch, so text can sit there. $STYLE"
+gen hero-tall "Portrait format, 3:4 vertical. An Indian royal wedding at dusk in a Rajasthani palace courtyard: in the lower half, centred, a bride in a red and gold lehenga with a sheer odhni and a groom in an ivory sherwani with a saffron safa turban and a pearl sehra sit side by side under a marigold-draped mandap with carved posts, a small sacred fire in a brass vessel before them, brass kalash pots with mango leaves, rose petals on the floor, glowing diyas. The UPPER 45% of the image is calm and mostly empty: a soft blush and gold evening sky inside a tall scalloped arch, so text can sit there. $STYLE"
+gen ev-haldi "Portrait format, 3:4 vertical. A joyful haldi ceremony in a sunlit haveli courtyard: a bride in a pale yellow lehenga sits on a low wooden patla while laughing aunts and cousins in yellow and marigold saris smear turmeric paste on her cheeks and arms from brass bowls, marigold strings overhead, a brass urli of floating marigolds. $STYLE"
+gen ev-mehendi "Portrait format, 3:4 vertical. An intimate mehendi afternoon on a haveli terrace with bolster cushions and a bandhani canopy: a bride in a sage green and pink lehenga holds out her hands while a mehendi artist draws fine henna patterns, friends in bright lehengas sit around her laughing, trays of henna cones, roses and sweets, hanging floral jhoomars. $STYLE"
+gen ev-sangeet "Portrait format, 3:4 vertical. A lively sangeet night in a palace courtyard under strings of warm lights and lanterns: the couple dancing in the centre, the bride in a deep blue and gold lehenga, the groom in a maroon bandhgala, family dancing around them, a dholak player and a singer on a carpet, marigold torans, a glowing chandelier. $STYLE"
+gen ev-pheras "Portrait format, 3:4 vertical. The wedding pheras at night under a marigold and rose mandap: the bride in a red and gold lehenga and the groom in an ivory sherwani and saffron safa walk around a small sacred fire, their garments tied in a knot, a priest seated beside the fire, family showering rose petals, brass kalash and diyas glowing. $STYLE"
+gen ev-reception "Portrait format, 3:4 vertical. An elegant wedding reception evening in a palace garden: the newly married couple stand on a floral stage, the bride in a blush pink and gold lehenga and the groom in a midnight blue bandhgala, guests greeting them, chandeliers, a reflecting pool with floating candles, a domed chhatri behind. $STYLE"
+gen kalash "A single brass kalash pot decorated with a plain painted sindoor-red band and a tied red mauli thread, five mango leaves and a coconut wrapped in red cloth on top, a small marigold garland around its neck, standing on a little heap of rice. $CUT"
+gen couple "A bride and groom standing side by side, full figures, facing the viewer, holding a single varmala garland between them: the bride in a red and gold lehenga with a sheer odhni over her head and gold jewellery, the groom in an ivory sherwani with a saffron safa turban with a pearl sehra pushed back to show his face, mojari shoes. Gentle smiles. $CUT"
+echo ALLDONE

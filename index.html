@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aarav & Meera · Shubh Vivah</title>
+<meta name="description" content="You are invited to the wedding of Aarav and Meera, 13 February 2027, Udaipur.">
+<meta name="theme-color" content="#5c0d12">
+<meta property="og:title" content="Aarav & Meera · Shubh Vivah">
+<meta property="og:description" content="Join us in Udaipur, 11–14 February 2027.">
+<meta property="og:image" content="img/art/hero-wide.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- The doors only close the page when JS can open them again; a deep link (#rsvp) skips them. -->
+<script>if (!location.hash) document.documentElement.classList.add('gated')</script>
+</head>
+<body>
+
+<!-- Clip paths for the cusped jharokha arches (from Chaap Memories' Print.tsx). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1L0 0.3Q-0.0023 0.2377 0.06 0.235Q0.0914 0.1629 0.17 0.165Q0.2192 0.0989 0.3 0.115Q0.3461 0.0533 0.42 0.075Q0.4781 0.0568 0.5 0Q0.5219 0.0568 0.58 0.075Q0.6539 0.0533 0.7 0.115Q0.7808 0.0989 0.83 0.165Q0.9086 0.1629 0.94 0.235Q1.0023 0.2377 1 0.3L1 1Z"/></clipPath>
+  <clipPath id="arch-wide" clipPathUnits="objectBoundingBox"><path d="M0 1L0 0.17Q0.0174 0.1311 0.06 0.1332Q0.1069 0.0908 0.17 0.0935Q0.2299 0.0559 0.3 0.0652Q0.3555 0.0303 0.42 0.0425Q0.4668 0.034 0.5 0Q0.5332 0.034 0.58 0.0425Q0.6445 0.0303 0.7 0.0652Q0.7701 0.0559 0.83 0.0935Q0.8931 0.0908 0.94 0.1332Q0.9826 0.1311 1 0.17L1 1Z"/></clipPath>
+</svg>
+
+<!-- 0 · The palace doors: velvet leaves with a gold seal; they swing apart on tap. -->
+<div class="gate" id="gate">
+  <div class="door door-l"><i class="door-arch"></i></div>
+  <div class="door door-r"><i class="door-arch"></i></div>
+  <img class="gate-lamp gate-lamp-l" src="img/deco/hanging-lamp.webp" alt="">
+  <img class="gate-lamp gate-lamp-r" src="img/deco/hanging-lamp.webp" alt="">
+  <button class="seal" id="open" aria-label="Open the invitation">
+    <span class="seal-dev">शुभ विवाह</span>
+    <span class="seal-in">A <i>&amp;</i> M</span>
+    <span class="seal-cta">Tap to open</span>
+  </button>
+</div>
+
+<!-- 1 · Hero: the painted mandap, names in the evening sky, the baraat marches along the next edge. -->
+<header class="hero">
+  <picture>
+    <source media="(orientation: portrait)" srcset="img/art/hero-tall.webp">
+    <img class="hero-art" src="img/art/hero-wide.webp" alt="A painted wedding scene: a bride and groom seated under a marigold mandap in a palace courtyard at dusk">
+  </picture>
+  <div class="hero-text">
+    <p class="dev">॥ शुभ विवाह ॥</p>
+    <p class="eyebrow">Together with their families</p>
+    <h1>Aarav <span>&amp;</span> Meera</h1>
+    <div class="rule"><i></i></div>
+    <p class="hero-date">Saturday · 13 February 2027 · Udaipur</p>
+  </div>
+</header>
+
+<main>
+  <!-- 2 · The invitation itself, on paper, under a sage garland. -->
+  <section class="invite tex-paper band band-procession" id="invite">
+    <div class="deco-layer">
+      <img class="deco diyas" src="img/deco/diyas.webp" alt="">
+      <img class="deco lotus" src="img/deco/lotus.webp" alt="">
+    </div>
+    <div class="wrap invite-grid">
+      <figure class="couple reveal"><img src="img/art/couple.webp" alt="Illustration of the bride and groom holding a varmala"></figure>
+      <div class="stamp-wrap reveal">
+        <article class="stamp">
+          <img class="kalash" src="img/art/kalash.webp" alt="">
+          <p class="dev">॥ श्री गणेशाय नमः ॥</p>
+          <p class="lead">With the blessings of our grandparents</p>
+          <p class="parents">Mrs. Sunita &amp; Mr. Rajesh Sharma</p>
+          <p>request the honour of your presence at the wedding of their son</p>
+          <h2 class="name">Aarav</h2>
+          <p class="with">with</p>
+          <h2 class="name">Meera</h2>
+          <p>daughter of</p>
+          <p class="parents">Mrs. Kavita &amp; Mr. Vikram Rathore</p>
+          <div class="rule"><i></i></div>
+          <p class="when"><b>Saturday, 13 February 2027</b><br>Pheras at 8:30 in the evening<br>Rajmahal Gardens, Udaipur</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Countdown to the muhurat: four gold plaques on velvet. -->
+  <section class="count tex-velvet band" id="count">
+    <div class="seam"><picture><source media="(max-width: 767px)" srcset="img/deco/wine2-tall.webp"><img src="img/deco/wine2-wide.webp" alt=""></picture></div>
+    <div class="deco-layer">
+      <img class="deco drape drape-l" src="img/deco/blooms-drape3.webp" alt="">
+      <img class="deco drape drape-r" src="img/deco/blooms-drape3.webp" alt="">
+    </div>
+    <div class="wrap center">
+      <p class="eyebrow gold">The muhurat is in</p>
+      <div class="clock" id="clock" aria-live="off">
+        <div class="plaque"><b data-u="d">00</b><span>Days</span></div>
+        <div class="plaque"><b data-u="h">00</b><span>Hours</span></div>
+        <div class="plaque"><b data-u="m">00</b><span>Minutes</span></div>
+        <div class="plaque"><b data-u="s">00</b><span>Seconds</span></div>
+      </div>
+      <p class="count-note">13 February 2027 · 8:30 PM IST</p>
+    </div>
+  </section>
+
+  <!-- 4 · The celebrations: arch-framed paintings on embroidered cotton. -->
+  <section class="events tex-cotton band" id="events">
+    <div class="seam"><picture><source media="(max-width: 767px)" srcset="img/deco/blooms-tall.webp"><img src="img/deco/blooms-wide.webp" alt=""></picture></div>
+    <div class="wrap">
+      <div class="center head">
+        <p class="eyebrow">Four days of</p>
+        <h2>Celebrations</h2>
+        <div class="rule narrow"><i></i></div>
+      </div>
+      <ol class="ev-grid">
+        <li class="ev reveal"><div class="stamp">
+          <div class="ev-frame"><img src="img/art/ev-mehendi.webp" alt="Painting of a bride having henna drawn on her hands" loading="lazy"></div>
+          <p class="dev">मेहंदी</p><h3>Mehendi</h3>
+          <p class="ev-when">Thursday, 11 February · 4:00 PM</p>
+          <p class="ev-where">Terrace Lawn, Rajmahal Gardens</p>
+          <p class="ev-dress">Dress: greens &amp; pinks</p>
+        </div></li>
+        <li class="ev reveal"><div class="stamp">
+          <div class="ev-frame"><img src="img/art/ev-haldi.webp" alt="Painting of family applying turmeric to the bride" loading="lazy"></div>
+          <p class="dev">हल्दी</p><h3>Haldi</h3>
+          <p class="ev-when">Friday, 12 February · 10:00 AM</p>
+          <p class="ev-where">Courtyard, Rajmahal Gardens</p>
+          <p class="ev-dress">Dress: yellow, and clothes you can get messy</p>
+        </div></li>
+        <li class="ev reveal"><div class="stamp">
+          <div class="ev-frame"><img src="img/art/ev-sangeet.webp" alt="Painting of the couple dancing at the sangeet" loading="lazy"></div>
+          <p class="dev">संगीत</p><h3>Sangeet</h3>
+          <p class="ev-when">Friday, 12 February · 7:30 PM</p>
+          <p class="ev-where">Durbar Hall, Rajmahal Gardens</p>
+          <p class="ev-dress">Dress: Indo-western, bring your dancing shoes</p>
+        </div></li>
+        <li class="ev reveal"><div class="stamp">
+          <div class="ev-frame"><img src="img/art/ev-pheras.webp" alt="Painting of the couple taking pheras around the sacred fire" loading="lazy"></div>
+          <p class="dev">बारात व फेरे</p><h3>Baraat &amp; Pheras</h3>
+          <p class="ev-when">Saturday, 13 February · Baraat 6:00 PM · Pheras 8:30 PM</p>
+          <p class="ev-where">Lakeside Mandap, Rajmahal Gardens</p>
+          <p class="ev-dress">Dress: traditional</p>
+        </div></li>
+        <li class="ev reveal"><div class="stamp">
+          <div class="ev-frame"><img src="img/art/ev-reception.webp" alt="Painting of the couple greeting guests at the reception" loading="lazy"></div>
+          <p class="dev">स्वागत समारोह</p><h3>Reception</h3>
+          <p class="ev-when">Sunday, 14 February · 7:30 PM</p>
+          <p class="ev-where">Palace Garden, Rajmahal Gardens</p>
+          <p class="ev-dress">Dress: evening formal</p>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5 · Venue: the map inside a jharokha, a lantern on a branch, a dove. -->
+  <section class="venue tex-velvet tex-velvet-dark band" id="venue">
+    <div class="seam"><picture><source media="(max-width: 767px)" srcset="img/deco/dusk2-tall.webp"><img src="img/deco/dusk2-wide.webp" alt=""></picture></div>
+    <div class="deco-layer">
+      <img class="deco lantern" src="img/deco/lantern-branch2.webp" alt="">
+      <img class="deco dove" src="img/deco/dove.webp" alt="">
+    </div>
+    <div class="wrap venue-grid">
+      <div class="venue-text">
+        <p class="eyebrow gold">The venue</p>
+        <h2>Rajmahal Gardens</h2>
+        <p>Lake Pichola Road, Udaipur, Rajasthan</p>
+        <p class="small">Rooms are held for out-of-town family from 11 to 15 February. Airport and station pick-ups can be arranged; tell us when you RSVP.</p>
+        <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Rajmahal+Gardens+Udaipur" target="_blank" rel="noopener">Open in Maps</a>
+      </div>
+      <div class="map-frame"><iframe class="map" title="Map of the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Lake%20Pichola%2C%20Udaipur&amp;z=14&amp;output=embed"></iframe></div>
+    </div>
+  </section>
+
+  <!-- 6 · RSVP on paper. -->
+  <section class="rsvp tex-paper band" id="rsvp">
+    <div class="seam"><picture><source media="(max-width: 767px)" srcset="img/deco/hibiscus5-tall.webp"><img src="img/deco/hibiscus5-wide.webp" alt=""></picture></div>
+    <div class="wrap center">
+      <p class="eyebrow">Kindly respond by 15 January</p>
+      <h2>Will you join us?</h2>
+      <p class="rsvp-note">Your presence is the only gift we ask for.</p>
+      <div class="acts">
+        <a class="btn" href="https://wa.me/919999999999?text=Namaste!%20We%20will%20be%20there%20for%20Aarav%20%26%20Meera%27s%20wedding.%20Guests%3A%20" target="_blank" rel="noopener">RSVP on WhatsApp</a>
+        <a class="btn btn-line" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Aarav%20%26%20Meera%27s%20Wedding&amp;dates=20270213T123000Z/20270213T183000Z&amp;location=Rajmahal%20Gardens%2C%20Udaipur&amp;details=Baraat%206%20PM%2C%20Pheras%208%3A30%20PM" target="_blank" rel="noopener">Add to calendar</a>
+      </div>
+      <ul class="contacts">
+        <li class="stamp stamp-sm"><b>Sharma family</b><a href="tel:+919999999999">+91 99999 99999</a></li>
+        <li class="stamp stamp-sm"><b>Rathore family</b><a href="tel:+918888888888">+91 88888 88888</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot tex-paper">
+  <p class="dev">सादर आमंत्रण</p>
+  <p class="foot-names">With love, the Sharma &amp; Rathore families</p>
+  <p class="tag">#AaravWedsMeera</p>
+  <img class="frieze" src="img/deco/footer-frieze2.webp" alt="" loading="lazy">
+</footer>
+
+<script>
+// Doors: open on tap, then get out of the way.
+const gate = document.getElementById('gate'), html = document.documentElement;
+document.getElementById('open').onclick = () => {
+  html.classList.add('opening');
+  setTimeout(() => { html.classList.remove('gated', 'opening'); gate.remove(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1500);
+};
+
+// Countdown to the pheras (IST).
+const target = Date.parse('2027-02-13T20:30:00+05:30'), cells = {};
+document.querySelectorAll('[data-u]').forEach(el => cells[el.dataset.u] = el);
+const pad = n => String(n).padStart(2, '0');
+(function tick() {
+  let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  cells.d.textContent = pad(Math.floor(s / 86400)); s %= 86400;
+  cells.h.textContent = pad(Math.floor(s / 3600)); s %= 3600;
+  cells.m.textContent = pad(Math.floor(s / 60));
+  cells.s.textContent = pad(s % 60);
+  setTimeout(tick, 1000);
+})();
+</script>
+</body>
+</html>
